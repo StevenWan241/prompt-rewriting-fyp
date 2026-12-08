@@ -1,3 +1,5 @@
+import pytest
+import requests
 from unittest.mock import MagicMock, patch
 from llm.client import build_payload, generate
 
@@ -9,7 +11,7 @@ def test_payload_has_model_prompt_and_no_streaming():
 
 def test_payload_sets_temperature_and_seed():
     payload = build_payload("write add(a, b)", seed=3)
-    assert payload["options"]["temperature"] == 0.2   # your D3 value
+    assert payload["options"]["temperature"] == 0.2
     assert payload["options"]["seed"] == 3
 
 def test_generate_returns_response_text():
@@ -32,3 +34,11 @@ def test_generate_uses_a_timeout():
         generate("write add(a, b)", seed=3)
 
     assert mock_post.call_args.kwargs["timeout"] == 60
+
+def test_generate_raises_on_http_error():
+    fake = MagicMock()
+    fake.raise_for_status.side_effect = requests.HTTPError
+
+    with patch("llm.client.requests.post", return_value=fake):
+        with pytest.raises(requests.HTTPError):
+            generate("write add(a, b)", seed=3)

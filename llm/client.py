@@ -14,4 +14,5 @@ def build_payload(prompt, seed, temperature=0.2):
 def generate(prompt, seed):
     payload = build_payload(prompt, seed)
     response = requests.post(OLLAMA_URL, json=payload, timeout=60)
+    response.raise_for_status()
     return response.json()["response"]
