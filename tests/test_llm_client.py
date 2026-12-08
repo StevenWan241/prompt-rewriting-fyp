@@ -1,3 +1,5 @@
+import pytest
+import requests
 from unittest.mock import MagicMock, patch
 from llm.client import build_payload, generate
 
@@ -32,3 +34,11 @@ def test_generate_uses_a_timeout():
         generate("write add(a, b)", seed=3)
 
     assert mock_post.call_args.kwargs["timeout"] == 60
+
+def test_generate_raises_on_http_error():
+    fake = MagicMock()
+    fake.raise_for_status.side_effect = requests.HTTPError
+
+    with patch("llm.client.requests.post", return_value=fake):
+        with pytest.raises(requests.HTTPError):
+            generate("write add(a, b)", seed=3)
