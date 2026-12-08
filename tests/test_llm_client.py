@@ -11,7 +11,7 @@ def test_payload_has_model_prompt_and_no_streaming():
 
 def test_payload_sets_temperature_and_seed():
     payload = build_payload("write add(a, b)", seed=3)
-    assert payload["options"]["temperature"] == 0.2   # your D3 value
+    assert payload["options"]["temperature"] == 0.2
     assert payload["options"]["seed"] == 3
 
 def test_generate_returns_response_text():
