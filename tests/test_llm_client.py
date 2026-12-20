@@ -42,3 +42,12 @@ def test_generate_raises_on_http_error():
     with patch("llm.client.requests.post", return_value=fake):
         with pytest.raises(requests.HTTPError):
             generate("write add(a, b)", seed=3)
+
+def test_generate_passes_temperature():
+    fake = MagicMock()
+    fake.json.return_value = {"response": "x"}
+
+    with patch("llm.client.requests.post", return_value=fake) as mock_post:
+        generate("write add(a, b)", seed=3, temperature=0)
+
+    assert mock_post.call_args.kwargs["json"]["options"]["temperature"] == 0
