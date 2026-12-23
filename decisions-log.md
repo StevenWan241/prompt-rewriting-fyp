@@ -126,6 +126,18 @@ Model training or fine-tuning; Unity or game-engine code; other languages or dom
 - **Limitation:** both examples are simple arithmetic.
 - **Status:** Settled.
 
+### D20. Sprint 2 scope (planned 2026-11-29, logged 2026-12-23)
+- **Decision:** Sprint 2 runs 23 Nov to 6 Dec. Scope is code extraction, LLM client fixes (HTTP errors, temperature) and the pilot run.
+- **Why:** the pilot needs the extraction and client fixes first.
+- **Outcome:** none of the scope was merged during the sprint; it carried into Sprint 3.
+- **Status:** Closed.
+
+### D21. Sprint 3 scope (logged 2026-12-23)
+- **Decision:** Sprint 3 runs 7 Dec to 20 Dec. Scope is the work carried over from Sprint 2: code extraction, the client fixes and the pilot run.
+- **Why:** unfinished Sprint 2 work blocks the pilot.
+- **Outcome:** code extraction and client fixes merged (#17, #18, #19). The pilot moved to Sprint 4 because the sandbox runner does not exist yet.
+- **Status:** Closed.
+
 ## Timeline (assumed 24 weeks; superseded in length by D15, needs re-fitting to about 23 weeks)
 
 | Weeks | Activity |
