@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 from rewriting.rewriter import rewrite
@@ -11,4 +11,7 @@ class RewriteRequest(BaseModel):
 
 @app.post("/rewrite")
 def rewrite_prompt(request: RewriteRequest):
-    return {"rewritten": rewrite(request.prompt, request.strategy)}
+    try:
+        return {"rewritten": rewrite(request.prompt, request.strategy)}
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
