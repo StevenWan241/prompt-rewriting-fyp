@@ -17,4 +17,6 @@ def read_result(exit_code):
         return "pass"
     if exit_code == 124:
         return "timeout"
+    if exit_code == 125:
+        raise RuntimeError("Docker could not run the sandbox")
     return "fail"
