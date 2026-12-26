@@ -11,3 +11,12 @@ def build_docker_command(task_dir):
         IMAGE,
         "timeout", "10", "pytest", "-q",
     ]
+
+def read_result(exit_code):
+    if exit_code == 0:
+        return "pass"
+    if exit_code == 124:
+        return "timeout"
+    if exit_code == 125:
+        raise RuntimeError("Docker could not run the sandbox")
+    return "fail"
