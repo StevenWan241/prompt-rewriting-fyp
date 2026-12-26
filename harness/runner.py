@@ -1,3 +1,6 @@
+import os
+import subprocess
+
 IMAGE = "fyp-sandbox"
 
 
@@ -20,3 +23,8 @@ def read_result(exit_code):
     if exit_code == 125:
         raise RuntimeError("Docker could not run the sandbox")
     return "fail"
+
+def run_tests(task_dir):
+    command = build_docker_command(os.path.abspath(task_dir))
+    finished = subprocess.run(command, capture_output=True)
+    return read_result(finished.returncode)

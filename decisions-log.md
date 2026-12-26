@@ -154,7 +154,7 @@ Model training or fine-tuning; Unity or game-engine code; other languages or dom
 ## Open items
 
 - [x] Test the local model on the laptop (done 2026-10-24, see D5).
-- [ ] Docker sandbox: run one HumanEval task end to end with time and memory limits.
+- [x] Docker sandbox: run one HumanEval task end to end with time and memory limits.
 - [ ] Pilot on about 10 tasks to check for a ceiling effect. Task selection method not yet decided (a seeded random sample was proposed).
 - [ ] Confirm the temperature value (e.g. 0.2) after the pilot.
 - [ ] Check the longest rewrite plus a typical answer fits in the 4096-token context.
