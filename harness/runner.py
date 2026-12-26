@@ -11,3 +11,10 @@ def build_docker_command(task_dir):
         IMAGE,
         "timeout", "10", "pytest", "-q",
     ]
+
+def read_result(exit_code):
+    if exit_code == 0:
+        return "pass"
+    if exit_code == 124:
+        return "timeout"
+    return "fail"
