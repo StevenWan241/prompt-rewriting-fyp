@@ -28,3 +28,8 @@ def run_tests(task_dir):
     command = build_docker_command(os.path.abspath(task_dir))
     finished = subprocess.run(command, capture_output=True)
     return read_result(finished.returncode)
+
+def write_solution(code, task_dir):
+    path = os.path.join(task_dir, "solution.py")
+    with open(path, "w") as file:
+        file.write(code)
