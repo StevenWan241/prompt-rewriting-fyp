@@ -1,4 +1,9 @@
-from harness.tasks import add_function_name, function_name, make_test_file
+from harness.tasks import (
+    add_function_name,
+    function_name,
+    make_mbpp_test_file,
+    make_test_file,
+)
 
 def test_make_test_file_builds_a_pytest_file():
     check = "def check(candidate):\n    assert candidate(2) == 4\n"
@@ -20,3 +25,12 @@ def test_add_function_name_keeps_the_prompt():
 
     assert result.startswith("Write a function to double a number.")
     assert result.endswith("The function must be named double.")
+
+def test_make_mbpp_test_file_runs_every_assert():
+    tests = ["assert double(2)==4", "assert double(3)==6"]
+
+    result = make_mbpp_test_file("double", ["import math"], tests)
+
+    assert "from solution import double" in result
+    assert "import math" in result
+    assert "def test_solution():\n    assert double(2)==4\n    assert double(3)==6" in result
