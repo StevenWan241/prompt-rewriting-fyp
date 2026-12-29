@@ -13,3 +13,8 @@ def function_name(code, test_list):
 
 def add_function_name(prompt, name):
     return f"{prompt}\nThe function must be named {name}."
+
+def make_mbpp_test_file(name, imports, test_list):
+    header = "\n".join([f"from solution import {name}", *imports])
+    body = "\n".join(f"    {line}" for line in test_list)
+    return f"{header}\n\ndef test_solution():\n{body}\n"
