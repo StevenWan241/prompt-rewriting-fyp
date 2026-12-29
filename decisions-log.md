@@ -138,6 +138,12 @@ Model training or fine-tuning; Unity or game-engine code; other languages or dom
 - **Outcome:** code extraction and client fixes merged (#17, #18, #19). The pilot moved to Sprint 4 because the sandbox runner does not exist yet.
 - **Status:** Closed.
 
+### D22. MBPP prompts name the required function (2026-12-29)
+- **Decision:** add one line with the required function name to every MBPP task, identical in all four conditions (original and three rewrites). It counts as part of the original task text.
+- **Why:** MBPP descriptions often do not name the function the tests call, so a correct solution with another name would be marked as a fail.
+- **Limitation:** MBPP prompts differ slightly from the published ones, so results are not directly comparable with other MBPP studies.
+- **Status:** Settled.
+
 ## Timeline (assumed 24 weeks; superseded in length by D15, needs re-fitting to about 23 weeks)
 
 | Weeks | Activity |
