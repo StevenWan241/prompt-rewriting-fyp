@@ -1,4 +1,4 @@
-from harness.tasks import function_name, make_test_file
+from harness.tasks import add_function_name, function_name, make_test_file
 
 def test_make_test_file_builds_a_pytest_file():
     check = "def check(candidate):\n    assert candidate(2) == 4\n"
@@ -14,3 +14,9 @@ def test_function_name_skips_helpers():
     test_list = ["assert double(2)==4"]
 
     assert function_name(code, test_list) == "double"
+
+def test_add_function_name_keeps_the_prompt():
+    result = add_function_name("Write a function to double a number.", "double")
+
+    assert result.startswith("Write a function to double a number.")
+    assert result.endswith("The function must be named double.")
