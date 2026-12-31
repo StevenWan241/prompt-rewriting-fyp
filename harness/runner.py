@@ -31,5 +31,5 @@ def run_tests(task_dir):
 
 def write_solution(code, task_dir):
     path = os.path.join(task_dir, "solution.py")
-    with open(path, "w") as file:
+    with open(path, "w", encoding="utf-8") as file:
         file.write(code)

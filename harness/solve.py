@@ -11,7 +11,7 @@ def solve_task(prompt, seed, test_code, task_dir):
     write_solution(code, task_dir)
 
     test_path = os.path.join(task_dir, "test_solution.py")
-    with open(test_path, "w") as file:
+    with open(test_path, "w", encoding="utf-8") as file:
         file.write(test_code)
 
     return run_tests(task_dir)
